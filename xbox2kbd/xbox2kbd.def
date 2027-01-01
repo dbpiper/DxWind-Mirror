@@ -1,0 +1,3 @@
+LIBRARY "XBox2Kbd"
+EXPORTS
+xbox2kbdVersion @1

@@ -1,0 +1,8 @@
+; eula.def : Declares the module parameters for the DLL.
+
+LIBRARY      "eula"
+
+EXPORTS
+    ; Explicit exports can go here
+
+fnIsEulaReadEntertainmentPlus @1

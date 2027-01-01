@@ -1,0 +1,210 @@
+Microsoft (R) COFF/PE Dumper Version 9.00.21022.08
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file c:\windows\system32\winmm.dll
+
+File Type: DLL
+
+  Section contains the following exports for WINMM.dll
+
+    00000000 characteristics
+    4A5BCEE9 time date stamp Tue Jul 14 02:18:49 2009
+        0.00 version
+           2 ordinal base
+         181 number of functions
+         180 number of names
+
+    ordinal hint RVA      name
+
+          3    0 00006620 CloseDriver
+          4    1 0000FFE4 DefDriverProc
+          5    2 00002D70 DriverCallback
+          6    3 000061B8 DrvGetModuleHandle
+          7    4 000061B8 GetDriverModuleHandle
+          8    5 00006C08 OpenDriver
+          9    6 00022F10 PlaySound
+         10    7 00022F10 PlaySoundA
+         11    8 00002144 PlaySoundW
+         12    9 0000FFC8 SendDriverMessage
+         13    A 00023558 WOWAppExit
+         14    B 0000FD14 auxGetDevCapsA
+         15    C 0000FC80 auxGetDevCapsW
+         16    D 0000FC38 auxGetNumDevs
+         17    E 0000FE94 auxGetVolume
+         18    F 0000FB70 auxOutMessage
+         19   10 0000FEFC auxSetVolume
+         20   11 000123F0 joyConfigChanged
+         21   12 00010288 joyGetDevCapsA
+         22   13 000101C0 joyGetDevCapsW
+         23   14 0001059C joyGetNumDevs
+         24   15 00010A60 joyGetPos
+         25   16 000105A8 joyGetPosEx
+         26   17 00010AB8 joyGetThreshold
+         27   18 00010E0C joyReleaseCapture
+         28   19 00010C3C joySetCapture
+         29   1A 00010B74 joySetThreshold
+         30   1B 0001B0D4 mciDriverNotify
+         31   1C 0001AEA4 mciDriverYield
+         32   1D 00016DCC mciExecute
+         33   1E 0001784C mciFreeCommandResource
+         34   1F 00018FC8 mciGetCreatorTask
+         35   20 00018F78 mciGetDeviceIDA
+         36   21 00018D1C mciGetDeviceIDFromElementIDA
+         37   22 00018D6C mciGetDeviceIDFromElementIDW
+         38   23 00018F54 mciGetDeviceIDW
+         39   24 0001AD6C mciGetDriverData
+         40   25 00016F80 mciGetErrorStringA
+         41   26 00017098 mciGetErrorStringW
+         42   27 0001AFA8 mciGetYieldProc
+         43   28 00017400 mciLoadCommandResource
+         44   29 00014DBC mciSendCommandA
+         45   2A 00015744 mciSendCommandW
+         46   2B 00016B20 mciSendStringA
+         47   2C 00016D58 mciSendStringW
+         48   2D 0001AE00 mciSetDriverData
+         49   2E 0001AF28 mciSetYieldProc
+         50   2F 0001E0EC midiConnect
+         51   30 0001E07C midiDisconnect
+         52   31 0001DC18 midiInAddBuffer
+         53   32 0001D9FC midiInClose
+         54   33 0001D67C midiInGetDevCapsA
+         55   34 0001D59C midiInGetDevCapsW
+         56   35 0001C900 midiInGetErrorTextA
+         57   36 0001C890 midiInGetErrorTextW
+         58   37 0001DE38 midiInGetID
+         59   38 0001D4DC midiInGetNumDevs
+         60   39 0001D518 midiInMessage
+         61   3A 0001D854 midiInOpen
+         62   3B 0001DADC midiInPrepareHeader
+         63   3C 0001DD28 midiInReset
+         64   3D 0001DCA8 midiInStart
+         65   3E 0001DCE8 midiInStop
+         66   3F 0001DB68 midiInUnprepareHeader
+         67   40 0001D358 midiOutCacheDrumPatches
+         68   41 0001D28C midiOutCachePatches
+         69   42 0001CB9C midiOutClose
+         70   43 0001C40C midiOutGetDevCapsA
+         71   44 00005B6C midiOutGetDevCapsW
+         72   45 0001C900 midiOutGetErrorTextA
+         73   46 0001C890 midiOutGetErrorTextW
+         74   47 0001DE70 midiOutGetID
+         75   48 000048C8 midiOutGetNumDevs
+         76   49 0001C6B0 midiOutGetVolume
+         77   4A 0001D14C midiOutLongMsg
+         78   4B 000052E8 midiOutMessage
+         79   4C 0001C960 midiOutOpen
+         80   4D 0001CC7C midiOutPrepareHeader
+         81   4E 0001D20C midiOutReset
+         82   4F 0001C7B8 midiOutSetVolume
+         83   50 0001D0A8 midiOutShortMsg
+         84   51 0001CEDC midiOutUnprepareHeader
+         85   52 0001E8B4 midiStreamClose
+         86   53 0001E28C midiStreamOpen
+         87   54 0001ECE8 midiStreamOut
+         88   55 0001EB2C midiStreamPause
+         89   56 0001EAB4 midiStreamPosition
+         90   57 0001EA64 midiStreamProperty
+         91   58 0001EB60 midiStreamRestart
+         92   59 0001EAF8 midiStreamStop
+         93   5A 000134BC mixerClose
+         94   5B 00014308 mixerGetControlDetailsA
+         95   5C 0001443C mixerGetControlDetailsW
+         96   5D 000127A8 mixerGetDevCapsA
+         97   5E 00012A6C mixerGetDevCapsW
+         98   5F 000086E0 mixerGetID
+         99   60 00014068 mixerGetLineControlsA
+        100   61 00014200 mixerGetLineControlsW
+        101   62 00013C8C mixerGetLineInfoA
+        102   63 00013DE8 mixerGetLineInfoW
+        103   64 0001276C mixerGetNumDevs
+        104   65 00013650 mixerMessage
+        105   66 00012F9C mixerOpen
+        106   67 00014558 mixerSetControlDetails
+        107   68 000070F0 mmDrvInstall
+        108   69 0001F318 mmGetCurrentTask
+        109   6A 0001F2B0 mmTaskBlock
+        110   6B 0001F328 mmTaskCreate
+        111   6C 0001F2F4 mmTaskSignal
+        112   6D 0001F30C mmTaskYield
+        113   6E 0001B7B0 mmioAdvance
+        114   6F 0000B230 mmioAscend
+        115   70 0000B02C mmioClose
+        116   71 0001BF54 mmioCreateChunk
+        117   72 0000B390 mmioDescend
+        118   73 0000AFE0 mmioFlush
+        119   74 0000B140 mmioGetInfo
+        120   75 0001B9F0 mmioInstallIOProcA
+        121   76 0001B9C8 mmioInstallIOProcW
+        122   77 0001B400 mmioOpenA
+        123   78 0000B520 mmioOpenW
+        124   79 0000B0A0 mmioRead
+        125   7A 0001B2EC mmioRenameA
+        126   7B 0001B1D0 mmioRenameW
+        127   7C 0000B2C8 mmioSeek
+        128   7D 0001BB74 mmioSendMessage
+        129   7E 0000AF38 mmioSetBuffer
+        130   7F 0000B190 mmioSetInfo
+        131   80 0001B954 mmioStringToFOURCCA
+        132   81 0001B8C0 mmioStringToFOURCCW
+        133   82 0001B664 mmioWrite
+        134   83 00023874 mmsystemGetVersion
+        135   84 00022EFC sndPlaySoundA
+        136   85 00022EEC sndPlaySoundW
+        137   86 0000A648 timeBeginPeriod
+        138   87 0000A768 timeEndPeriod
+        139   88 0001F214 timeGetDevCaps
+        140   89 0001F1DC timeGetSystemTime
+        141   8A 00001248 timeGetTime
+        142   8B 0000AA60 timeKillEvent
+        143   8C 0000AB50 timeSetEvent
+        144   8D 00025514 waveInAddBuffer
+        145   8E 000252E0 waveInClose
+        146   8F 00024FC8 waveInGetDevCapsA
+        147   90 00024E98 waveInGetDevCapsW
+        148   91 00025278 waveInGetErrorTextA
+        149   92 00025214 waveInGetErrorTextW
+        150   93 00025798 waveInGetID
+        151   94 00007F28 waveInGetNumDevs
+        152   95 0002567C waveInGetPosition
+        153   96 00007F68 waveInMessage
+        154   97 00007FE0 waveInOpen
+        155   98 000253C0 waveInPrepareHeader
+        156   99 00025624 waveInReset
+        157   9A 000255A4 waveInStart
+        158   9B 000255E4 waveInStop
+        159   9C 00025454 waveInUnprepareHeader
+        160   9D 00024BE0 waveOutBreakLoop
+        161   9E 000036AC waveOutClose
+        162   9F 00024780 waveOutGetDevCapsA
+        163   A0 000245C8 waveOutGetDevCapsW
+        164   A1 00025278 waveOutGetErrorTextA
+        165   A2 00025214 waveOutGetErrorTextW
+        166   A3 000257D0 waveOutGetID
+        167   A4 00007E50 waveOutGetNumDevs
+        168   A5 00024C90 waveOutGetPitch
+        169   A6 00024D34 waveOutGetPlaybackRate
+        170   A7 00024C20 waveOutGetPosition
+        171   A8 000249F0 waveOutGetVolume
+        172   A9 00007EB0 waveOutMessage
+        173   AA 000038D0 waveOutOpen
+        174   AB 00024B60 waveOutPause
+        175   AC 00003CA4 waveOutPrepareHeader
+        176   AD 0000A38C waveOutReset
+        177   AE 00024BA0 waveOutRestart
+        178   AF 00024CE8 waveOutSetPitch
+        179   B0 00024D8C waveOutSetPlaybackRate
+        180   B1 00024AB0 waveOutSetVolume
+        181   B2 00003770 waveOutUnprepareHeader
+        182   B3 00003D40 waveOutWrite
+          2      00022F10 [NONAME]
+
+  Summary
+
+        4000 .data
+        1000 .guids
+        3000 .pdata
+        7000 .rdata
+        1000 .reloc
+        4000 .rsrc
+       26000 .text

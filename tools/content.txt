@@ -1,0 +1,111 @@
+List of tools and very short description.
+NOTE: in general, more complex tools print a syntax help when run with no args.
+
+-------------------
+argdump.exe
+prints everything in the argument line and terinates. Used as a temporary replacement of a target executable whose arguments are kept secret.
+-------------------
+bchunk.exe
+CD track extractor from disk image (.cue/.bin, .nrg etc.) to audio format (.wav, .mp3 etc.)
+-------------------
+bgrep.exe
+file pattern finder for text/hex sequences. Supports bulk recursive searches.
+-------------------
+bmp5551.exe
+converts bitmaps to 16 bit 5551 format
+-------------------
+bmp8888.exe
+converts bitmaps to 32 bit 8888 format
+-------------------
+bmpdump.exe
+dumps bitmap file informations
+-------------------
+CDRipper.exe
+another CD audio ripper tool with full sources
+-------------------
+CodePage.exe
+lists all system codepages
+-------------------
+ddraw-tracer.dll
+ddraw proxy dll that prints all methods/arguments/results and calls the original ddraw.dll
+-------------------
+dlldump.exe
+prints the export table of a dll file
+-------------------
+dxwplay.trace.dll
+replacement for dxwplay.dll with very verbose tracing
+-------------------
+ExportDump
+dumps all entries in dxwnd.ini file to separate export files
+-------------------
+ExportFinder
+searches in the export folder all export files with specific features
+-------------------
+gameux.win7
+collection of tools to bypass the Win7 blocked gameux shim
+-------------------
+glerror
+simple tool to convert the OpenGL error code into string
+-------------------
+hdump.exe
+prints a hexdump of a file with custom columns number
+-------------------
+hiddump.exe
+dumps info about HIDs (human input devices). Relevant for DirectInput debugging.
+-------------------
+keymap.exe
+dumps keymap info. Relevant for DirectInput debugging.
+-------------------
+mcitool.exe
+command line executor for mci commands
+-------------------
+mmdump.exe
+dumps the audio configuration (channels, mixer etc.)
+-------------------
+mmdump9x.exe
+dumps the audio configuration (channels, mixer etc.). Build for Win9X platforms.
+-------------------
+oggdec.exe
+decoder for ogg/vorbis audio files
+-------------------
+oggenc.exe
+encoder for ogg/vorbis audio files
+-------------------
+ogldump.exe
+dumps information about opengl and its extensions
+-------------------
+opengl32liar.dll
+replacement proxy for opengl32.dll that lies on the supported extensions
+-------------------
+paldump.exe
+dumps the palette content of 8 bit bmp files
+-------------------
+pedump.exe
+dumps the import sections of a executable file program header
+-------------------
+perftest.exe
+performs some tests using QueryPerformanceCouter
+-------------------
+snddump.exe
+dumps information about wave and midi channels
+-------------------
+spoolss.dll
+fake (void) version of spoolss.dll to satisfy some program's linkage with no harm and no troubles.
+-------------------
+sysinfo.exe
+dumps information about the system
+-------------------
+tail.exe
+same as Unix tail command
+-------------------
+TESTMCI.exe
+a visual simple mci tester
+-------------------
+vmodes*.exe
+tools that dump the supported video modes according to different query methods (ddraw, d3d7, d3d8, ...)
+-------------------
+vmon.exe
+shows the current video settings and keeps updating the status as long as it changes
+-------------------
+windump.exe
+dumps information about a window with a given title

@@ -1,0 +1,36 @@
+test IDIrectDraw1
+> Primary: ref=1
+> Offscreen: ref=1
+< Primary: EXCEPTION
+< Offscreen: EXCEPTION
+test IDIrectDraw2
+> Primary: ref=1
+> Offscreen: ref=1
+< Primary: ref=1
+< Offscreen: ref=1
+test IDIrectDraw4
+> Primary: ref=1
+> Offscreen: ref=1
+< Primary: ref=1
+< Offscreen: ref=1
+test IDIrectDraw7
+> Primary: ref=1
+> Offscreen: ref=1
+< Primary: ref=1
+< Offscreen: ref=1
+test IDIrectDrawSurface1
+> Primary: ref=1
+> lpDDBack: ref=2
+< lpDDBack: EXCEPTION
+test IDIrectDrawSurface2
+> Primary: ref=1
+> lpDDBack: ref=2
+< lpDDBack: EXCEPTION
+test IDIrectDrawSurface4
+> Primary: ref=1
+> lpDDBack: ref=2
+< lpDDBack: EXCEPTION
+test IDIrectDrawSurface7
+> Primary: ref=1
+> lpDDBack: ref=2
+< lpDDBack: EXCEPTION

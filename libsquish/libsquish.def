@@ -1,0 +1,7 @@
+LIBRARY squish
+EXPORTS
+		CompressImage			@1
+		DecompressImage			@2
+		GetStorageRequirements	@3
+		CompressImageEx			@4
+		DecompressImageEx		@5

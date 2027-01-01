@@ -1,0 +1,222 @@
+ host/modenv.cpp | 60 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+diff --git a/host/modenv.cpp b/host/modenv.cpp
+new file mode 100644
+index 0000000..6ca10b9
+--- /dev/null
++++ b/host/modenv.cpp
+@@ -0,0 +1,60 @@
++#define _CRT_SECURE_NO_WARNINGS
++#include <stdio.h>
++#include <string.h>
++#include <malloc.h>
++
++char *modify_env(const char *curenv, const char *name, const char *value)
++{
++	const char *src = curenv;
++	char *newenv = NULL;
++	bool found = false;
++	int size = 0;
++	int nlen = strlen(name);
++	int vlen = strlen(value);
++	while(*src) {
++		int slen = strlen(src);
++		if(!_strnicmp(src, name, nlen) && (src[nlen] == '=')) {
++			newenv = (char *)realloc((void *)newenv, size + nlen + vlen + 2);
++			size += sprintf(newenv + size, "%s=%s", name, value) + 1;
++			found = true;
++		} else {
++			newenv = (char *)realloc((void *)newenv, size + slen + 1);
++			strcpy(newenv + size, src);
++			size += slen + 1;
++		}
++		src += slen + 1;
++	}
++	if(!found) {
++		newenv = (char *)realloc((void *)newenv, size + nlen + vlen + 2);
++		size += sprintf(newenv + size, "%s=%s", name, value) + 1;
++	}
++	newenv = (char *)realloc((void *)newenv, size + 1);
++	newenv[size] = 0;
++	return newenv;
++}
++
++char *add_to_path(const char *curenv, const char *newdir)
++{
++	const char *src = curenv;
++	char *newpath, *newenv;
++	const char *path = NULL;
++	while(*src) {
++		if(!_strnicmp(src, "PATH", 4) && (src[4] == '=')) {
++			path = src + 5;
++			break;
++		}
++		src += strlen(src) + 1;
++	}
++	if(path) {
++		int plen = strlen(path);
++		newpath = (char *)malloc(plen + strlen(newdir) + 2);
++		char *semi = path[plen - 1] == ';' ? "" : ";";
++		sprintf(newpath, "%s%s%s", path, semi, newdir);
++	} else {
++		newpath = (char *)malloc(strlen(newdir) + 1);
++		strcpy(newpath, newdir);
++	}
++	newenv = modify_env(curenv, "PATH", newpath);
++	free(newpath);
++	return newenv;
++}
+ host/modenv.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/host/modenv.h b/host/modenv.h
+new file mode 100644
+index 0000000..fdf0abb
+--- /dev/null
++++ b/host/modenv.h
+@@ -0,0 +1,7 @@
++#ifndef modenv_h
++#define modenv_h
++
++char *modify_env(char *newenv, const char *curenv, const char *name, const char *value);
++char *add_to_path(const char *curenv, const char *newdir);
++
++#endif
+ host/InjectSuspended.cpp | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/host/InjectSuspended.cpp b/host/InjectSuspended.cpp
+index 74e24b4..69eb27a 100644
+--- a/host/InjectSuspended.cpp
++++ b/host/InjectSuspended.cpp
+@@ -1,5 +1,6 @@
+ #include "stdafx.h"
+ #include "dxwndhost.h"
++#include "modenv.h"
+ 
+ extern void clear_shim(HANDLE);
+ 
+@@ -23,6 +24,7 @@ void InjectSuspended(char *exepath, char *dirpath, BOOL bSuspended, BOOL bCommit
+ 	DWORD t0 = GetTickCount();
+ 	BOOL ret;
+ 	LPSTR lpCommandLine = NULL;
++	LPSTR Env = NULL;
+ 
+ 	OutTrace("InjectSuspended: exe=\"%s\" dir=\"%s\" commit=%x\n",exepath, dirpath, bCommitPage);
+ 
+@@ -67,7 +69,15 @@ void InjectSuspended(char *exepath, char *dirpath, BOOL bSuspended, BOOL bCommit
+ 		flags |= CREATE_NO_WINDOW;
+ 	}
+ 
+-	if (!CreateProcess(exepath, lpCommandLine, 0, 0, TRUE, flags, NULL, dirpath, &sinfo, &pinfo)){
++	if(tm->flags20 & ADDSHAREDDIRPATH){
++		LPSTR envblock = GetEnvironmentStringsA();
++		char shareddir[MAX_PATH + 1];
++		_snprintf(shareddir, MAX_PATH, "%s\\shared", GetDxWndPath());
++		Env = add_to_path(envblock, shareddir);
++		FreeEnvironmentStringsA(envblock);
++	}
++
++	if (!CreateProcess(exepath, lpCommandLine, 0, 0, TRUE, flags, Env ? Env : NULL, dirpath, &sinfo, &pinfo)){
+ 		int err = GetLastError();
+ 		char *errmsg;
+ 		switch(err){
+@@ -87,6 +97,7 @@ void InjectSuspended(char *exepath, char *dirpath, BOOL bSuspended, BOOL bCommit
+ 		return;
+ 	}
+ 
++	if(Env) free(Env);
+ 	if((tm->tflags2 & OUTSTDIO) && h) CloseHandle(h);
+ 
+ 	// v2.06.10: thanks to Crazyc support, here shims can be cleared on the fly 
+ host/TabTweaks.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/host/TabTweaks.cpp b/host/TabTweaks.cpp
+index 62b4083..203fe78 100644
+--- a/host/TabTweaks.cpp
++++ b/host/TabTweaks.cpp
+@@ -211,6 +211,7 @@ BOOL CTabTweaks::OnInitDialog()
+ 		{ "EMULATEYMIRRORING",	"ddraw:EmulateYMirroring", 0, offset(m_EmulateYMirroring) },
+ 		{ "SUPPRESSBLTFX",		"ddraw:SuppressBltFX", 0, offset(m_SuppressBltFX) },
+ 		{ "FINDCLOSECHECK",		"patch:FindCloseCheck", 0, offset(m_FindCloseCheck) },
++		{ "ADDSHAREDDIRPATH",	"win:AddSharedDirPath", 0, offset(m_SharedDirPath) },
+ 		{ NULL, NULL, NULL, NULL }  
+ 	};
+ 	// build the tweaks category list
+ host/TargetDlg.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/host/TargetDlg.cpp b/host/TargetDlg.cpp
+index 45883f9..ef034eb 100644
+--- a/host/TargetDlg.cpp
++++ b/host/TargetDlg.cpp
+@@ -749,6 +749,7 @@ void CTargetDlg::InitializeDefaults()
+ 	m_EmulateYMirroring = FALSE;
+ 	m_SuppressBltFX = FALSE;
+ 	m_FindCloseCheck = FALSE;
++	m_SharedDirPath = FALSE;
+ 	m_SetResolution = FALSE;
+ 	m_DIBPalette = FALSE;
+ 	m_ClipperMode = 0;
+ host/TargetDlg.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/host/TargetDlg.h b/host/TargetDlg.h
+index 574780a..876e677 100644
+--- a/host/TargetDlg.h
++++ b/host/TargetDlg.h
+@@ -674,6 +674,7 @@ public:
+ 	BOOL	m_EmulateYMirroring;
+ 	BOOL	m_SuppressBltFX;
+ 	BOOL	m_FindCloseCheck;
++	BOOL	m_SharedDirPath;
+ 	BOOL	m_SetResolution;
+ 	BOOL	m_DIBPalette;
+ 	int		m_ZBufferMode;
+@@ -749,4 +750,4 @@ public:
+ //{{AFX_INSERT_LOCATION}}
+ // Microsoft Visual C++ Will insert additional declarations immediately before the previous line.
+ 
+-#endif
+\ No newline at end of file
++#endif
+ host/dxwndhostView.cpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/host/dxwndhostView.cpp b/host/dxwndhostView.cpp
+index 88a34f0..01a3348 100644
+--- a/host/dxwndhostView.cpp
++++ b/host/dxwndhostView.cpp
+@@ -1300,6 +1300,7 @@ void SetTargetFromDlg(TARGETMAP *t, CTargetDlg *dlg)
+ 	if(dlg->m_EmulateYMirroring) t->flags20 |= EMULATEYMIRRORING;
+ 	if(dlg->m_SuppressBltFX) t->flags20 |= SUPPRESSBLTFX;
+ 	if(dlg->m_FindCloseCheck) t->flags20 |= FINDCLOSECHECK;
++	if(dlg->m_SharedDirPath) t->flags20 |= ADDSHAREDDIRPATH;
+ 	if(dlg->m_SetResolution) t->flags19 |= SETRESOLUTION;
+ 	if(dlg->m_DIBPalette) t->flags19 |= DIBPALETTE;
+ 
+@@ -2138,6 +2139,7 @@ static void SetDlgFromTarget(TARGETMAP *t, CTargetDlg *dlg)
+ 	dlg->m_EmulateYMirroring = t->flags20 & EMULATEYMIRRORING ? 1 : 0;
+ 	dlg->m_SuppressBltFX = t->flags20 & SUPPRESSBLTFX ? 1 : 0;
+ 	dlg->m_FindCloseCheck = t->flags20 & FINDCLOSECHECK ? 1 : 0;
++	dlg->m_SharedDirPath = t->flags20 & ADDSHAREDDIRPATH ? 1 : 0;
+ 	dlg->m_SetResolution = t->flags19 & SETRESOLUTION ? 1 : 0;
+ 	dlg->m_DIBPalette = t->flags19 & DIBPALETTE ? 1 : 0;
+ 	dlg->m_PosX = t->posx;
+ include/dxwnd.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/include/dxwnd.h b/include/dxwnd.h
+index fba1a0e..20f7981 100644
+--- a/include/dxwnd.h
++++ b/include/dxwnd.h
+@@ -681,6 +681,7 @@
+ #define NONANTIALIASEDFONTS	0x00000200 // forces NONANTIALIASED_QUALITY fonts
+ #define MCISINGLETHREADED	0x00000400 // run all mciSendCommand instances from a single thread
+ #define FINDCLOSECHECK		0x00000800 // enables a check for FindClose with wrong arguments (needed for "iM1A2 Abrams")
++#define ADDSHAREDDIRPATH	0x00001000 
+ 
+ // debug Dflags DWORD:
+ #define CPUVENDORMASK		0x00000007

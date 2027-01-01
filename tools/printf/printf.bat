@@ -1,0 +1,2 @@
+.\printf.exe
+pause

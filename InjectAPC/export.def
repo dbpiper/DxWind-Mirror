@@ -1,0 +1,4 @@
+LIBRARY filter
+EXPORTS
+		InjectAPC		@1
+		InjectSetLogger @2
